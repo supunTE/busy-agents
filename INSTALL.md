@@ -56,7 +56,7 @@ Exit codes: `0` ok, `1` a check or test failed (the output says how to fix it), 
    1. **Needs.** Run `show <kit>`. Confirm you (or agents on this platform) have every item in `requires.capabilities`. If one is missing, tell the user and ask whether to continue with the manual parts or skip the kit.
    2. **Prerequisites.** Run `check <kit>`. For each `FAIL` line, show its `fix`, and offer to do it (ask first). Run `check` again until everything passes.
    3. **Copy.** Run `add <kit>`. Use `--dir` only if the user asked for another folder. The `Installed … at <folder>` line gives the kit folder from now on.
-   4. **Settings.** For each entry in `settings` from `show`, ask the user only about ones marked required, or ones they want to change. Otherwise keep the defaults.
+   4. **Settings.** Read `SETUP.md` section 3 in the installed folder. For each entry in `settings` from `show`, ask the user only about ones marked required, or ones they want to change. Otherwise keep the defaults. If section 3 asks for a file the user fills in (for example a list of their projects), help them write it.
    5. **Workflow.** Read `SETUP.md` section 5 in the installed folder, and the prompt files it names. Tell the user what you will create: agents by role, models, schedule. Ask for a yes, then create them with this platform's own tools.
       - If the kit has editions, ask which editions they want.
       - If this platform cannot create workflows or schedules, give the user the steps from SETUP.md section 5 with the real paths filled in.

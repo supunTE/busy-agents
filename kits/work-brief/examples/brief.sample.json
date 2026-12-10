@@ -1,0 +1,83 @@
+{
+  "caption": "A steady day: one review waiting, two small fixes, and a quiet inbox.",
+  "push": {
+    "title": "Turn PR #42 into a short review checklist",
+    "body": "PR #42 changes 18 files and adds the new sign-in screen. Two reviewers are requested and all 6 checks pass. I can list what changed by area so you can review it in one sitting.",
+    "url": "https://github.com/example-org/example-app-web/pull/42",
+    "source": "github"
+  },
+  "todos": [
+    {
+      "title": "Finish ABC-12 or move its due date",
+      "body": "ABC-12 (password reset email) was due yesterday and is still In Progress. It blocks ABC-15.",
+      "url": "https://linear.app/example/issue/ABC-12",
+      "source": "linear"
+    },
+    {
+      "title": "Answer the question about the release date",
+      "body": "A teammate asked in #example-app whether Friday still works for the release. Nobody has replied yet.",
+      "url": "https://example.slack.com/archives/C0000000000/p1700000000000000",
+      "source": "slack"
+    }
+  ],
+  "updates": [
+    {
+      "title": "Merged the settings page redesign",
+      "tag": "Example App Web",
+      "body": "PR #40 was merged by a teammate after two approvals.",
+      "url": "https://github.com/example-org/example-app-web/pull/40",
+      "source": "github"
+    },
+    {
+      "title": "Shared the Q1 plan canvas",
+      "tag": "Example App",
+      "body": "A new canvas with the Q1 plan was posted in #example-app.",
+      "url": "https://example.slack.com/archives/C0000000000/p1700000100000000",
+      "source": "slack"
+    }
+  ],
+  "sources_used": ["github", "linear", "slack"],
+  "seen_keys": [
+    "github:example-org/example-app-web#40",
+    "slack:example-app:1700000100.000000"
+  ],
+  "references": [
+    {
+      "key": "github:example-org/example-app-web#42",
+      "label": "PR #42",
+      "aliases": ["#42"],
+      "title": "Add the new sign-in screen",
+      "url": "https://github.com/example-org/example-app-web/pull/42",
+      "source": "github",
+      "kind": "pull_request",
+      "status": "Open, ready for review",
+      "comments": 3,
+      "updated": "2026-12-09T15:20:00Z",
+      "facts": ["6 checks passing", "18 files changed"]
+    },
+    {
+      "key": "linear:ABC-12",
+      "label": "ABC-12",
+      "title": "Send the password reset email",
+      "url": "https://linear.app/example/issue/ABC-12",
+      "source": "linear",
+      "kind": "issue",
+      "status": "In Progress",
+      "comments": 1,
+      "updated": "2026-12-09T10:05:00Z",
+      "facts": ["Priority: High", "Due yesterday"]
+    },
+    {
+      "key": "github:example-org/example-app-web#40",
+      "label": "PR #40",
+      "aliases": ["#40"],
+      "title": "Redesign the settings page",
+      "url": "https://github.com/example-org/example-app-web/pull/40",
+      "source": "github",
+      "kind": "pull_request",
+      "status": "Merged",
+      "comments": 5,
+      "updated": "2026-12-09T17:45:00Z"
+    }
+  ]
+}

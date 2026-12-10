@@ -9,6 +9,7 @@ Each kit is a small workflow your agents run for you: the steps, the prompts, an
 | Kit | What it does |
 |---|---|
 | [Daily Newspaper](kits/daily-newspaper) | Researches the day's top stories and publishes them as a newspaper page with an archive. Two editions: technology and world news. |
+| [Daily Work Brief](kits/work-brief) | Reads your GitHub, Linear and Slack every weekday morning (read-only) and publishes a one-page brief: the one push for today, top to-dos and new updates. |
 
 More kits are on the way.
 

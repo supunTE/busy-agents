@@ -1,0 +1,24 @@
+{
+  "name": "work-brief",
+  "title": "Daily Work Brief",
+  "description": "Every weekday morning agents read your GitHub, Linear and Slack (read-only) and publish a one-page brief: the one push for today, top to-dos and new updates, with an archive.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "apps": ["github", "linear", "slack"],
+  "requires": {
+    "capabilities": [
+      "Run a workflow on a weekday schedule",
+      "An agent with read access to GitHub, Linear and/or Slack (any of them; each is optional)",
+      "An agent that can run shell commands and Python with internet access"
+    ],
+    "roles": {
+      "runner": "Agent that runs shell commands and Python with internet access (steps 1, 3 and 5)",
+      "gatherer": "Agent with read access to GitHub, Linear and/or Slack (step 2)",
+      "writer": "Agent with a strong model, no tools needed (step 4)"
+    }
+  },
+  "settings": {
+    "WORK_BRIEF_HOME": { "description": "Folder for briefs, the archive, seen.json and projects.md", "default": "~/busy-agents/work-brief", "required": false },
+    "WORK_BRIEF_TIMEZONE": { "description": "IANA timezone for the date on the page", "default": "local time", "required": false }
+  }
+}
