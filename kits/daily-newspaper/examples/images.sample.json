@@ -1,0 +1,44 @@
+[
+  {
+    "story_number": 1,
+    "headline": "Sample headline 1",
+    "search_query": "sample",
+    "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+    "caption": "Example image from Wikimedia Commons"
+  },
+  {
+    "story_number": 2,
+    "headline": "Sample headline 2",
+    "search_query": "sample",
+    "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+    "caption": "Example image from Wikimedia Commons"
+  },
+  {
+    "story_number": 3,
+    "headline": "Sample headline 3",
+    "search_query": "sample",
+    "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+    "caption": "Example image from Wikimedia Commons"
+  },
+  {
+    "story_number": 4,
+    "headline": "Sample headline 4",
+    "search_query": "sample",
+    "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+    "caption": "Example image from Wikimedia Commons"
+  },
+  {
+    "story_number": 5,
+    "headline": "Sample headline 5",
+    "search_query": "sample",
+    "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+    "caption": "Example image from Wikimedia Commons"
+  },
+  {
+    "story_number": 6,
+    "headline": "Sample headline 6",
+    "search_query": "sample",
+    "wikimedia_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+    "caption": "Example image from Wikimedia Commons"
+  }
+]

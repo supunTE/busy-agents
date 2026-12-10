@@ -1,0 +1,105 @@
+{
+  "title": "THE WORLD DESK",
+  "date": "Monday, 7 December 2026",
+  "edition": "World & General News",
+  "subtitle": "Sample edition with made-up stories for testing the build.",
+  "note": null,
+  "stories": [
+    {
+      "category": "WORLD",
+      "headline": "Sample headline 1",
+      "deck": "A one-line introduction to sample story 1.",
+      "paragraphs": [
+        "This is placeholder text for sample story 1. It is not real news.",
+        "A second paragraph shows how longer stories are laid out."
+      ],
+      "sources": [
+        {
+          "name": "Example News",
+          "url": "https://example.com/story-1"
+        }
+      ],
+      "image_prompt": "A simple symbolic illustration, centred subject, no text."
+    },
+    {
+      "category": "ECONOMY",
+      "headline": "Sample headline 2",
+      "deck": "A one-line introduction to sample story 2.",
+      "paragraphs": [
+        "This is placeholder text for sample story 2. It is not real news.",
+        "A second paragraph shows how longer stories are laid out."
+      ],
+      "sources": [
+        {
+          "name": "Example News",
+          "url": "https://example.com/story-2"
+        }
+      ],
+      "image_prompt": "A simple symbolic illustration, centred subject, no text."
+    },
+    {
+      "category": "SCIENCE",
+      "headline": "Sample headline 3",
+      "deck": "A one-line introduction to sample story 3.",
+      "paragraphs": [
+        "This is placeholder text for sample story 3. It is not real news.",
+        "A second paragraph shows how longer stories are laid out."
+      ],
+      "sources": [
+        {
+          "name": "Example News",
+          "url": "https://example.com/story-3"
+        }
+      ],
+      "image_prompt": "A simple symbolic illustration, centred subject, no text."
+    },
+    {
+      "category": "HEALTH",
+      "headline": "Sample headline 4",
+      "deck": "A one-line introduction to sample story 4.",
+      "paragraphs": [
+        "This is placeholder text for sample story 4. It is not real news.",
+        "A second paragraph shows how longer stories are laid out."
+      ],
+      "sources": [
+        {
+          "name": "Example News",
+          "url": "https://example.com/story-4"
+        }
+      ],
+      "image_prompt": "A simple symbolic illustration, centred subject, no text."
+    },
+    {
+      "category": "CLIMATE",
+      "headline": "Sample headline 5",
+      "deck": "A one-line introduction to sample story 5.",
+      "paragraphs": [
+        "This is placeholder text for sample story 5. It is not real news.",
+        "A second paragraph shows how longer stories are laid out."
+      ],
+      "sources": [
+        {
+          "name": "Example News",
+          "url": "https://example.com/story-5"
+        }
+      ],
+      "image_prompt": "A simple symbolic illustration, centred subject, no text."
+    },
+    {
+      "category": "SOCIETY",
+      "headline": "Sample headline 6",
+      "deck": "A one-line introduction to sample story 6.",
+      "paragraphs": [
+        "This is placeholder text for sample story 6. It is not real news.",
+        "A second paragraph shows how longer stories are laid out."
+      ],
+      "sources": [
+        {
+          "name": "Example News",
+          "url": "https://example.com/story-6"
+        }
+      ],
+      "image_prompt": "A simple symbolic illustration, centred subject, no text."
+    }
+  ]
+}

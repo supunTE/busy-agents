@@ -1,0 +1,27 @@
+{
+  "name": "daily-newspaper",
+  "title": "Daily Newspaper",
+  "description": "Agents research the day's top stories and publish them as a newspaper page with an archive. Editions: technology and world news.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "apps": [],
+  "editions": {
+    "tech": { "title": "The Technology Desk", "prompts": "workflow/editions/tech.md", "openbot": "workflow/openbot/tech.json", "folder": "tech-desk" },
+    "world": { "title": "The World Desk", "prompts": "workflow/editions/world.md", "openbot": "workflow/openbot/world.json", "folder": "world-desk" }
+  },
+  "requires": {
+    "python": ">=3.9",
+    "capabilities": ["schedule", "web-search", "run-shell", "internet-access"],
+    "roles": {
+      "researcher": "Agent with web search (step 1)",
+      "summarizer": "Agent with web search (step 2)",
+      "builder": "Agent that runs shell commands and Python with internet access (steps 5 and 6)"
+    },
+    "models": { "small": "Any low-cost model that returns clean JSON (steps 3 and 4)" }
+  },
+  "settings": {
+    "NEWSPAPER_HOME": { "description": "Folder where editions and archives are saved", "default": "~/busy-agents/newspapers", "required": false },
+    "NEWSPAPER_TIMEZONE": { "description": "IANA timezone used when an edition has no date", "default": "local time", "required": false }
+  },
+  "test": "python3 scripts/build_edition.py --profile tech --edition-json examples/tech-edition.sample.json --images-json examples/images.sample.json --out /tmp/newspaper-test"
+}

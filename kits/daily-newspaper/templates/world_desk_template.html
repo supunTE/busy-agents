@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[[short_date]] · [[short_title]]</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='%23FAF7F0' stroke='%231A1917' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%238C1D11'/%3E%3Cellipse cx='32' cy='32' rx='8.5' ry='19' fill='none' stroke='%23FAF7F0' stroke-width='3'/%3E%3Cpath d='M13 32h38' stroke='%23FAF7F0' stroke-width='3'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+tailwind.config = { theme: { extend: { colors: { paper: '#FAF7F0', 'paper-dark': '#F2EDE4', 'paper-card': '#FFFDF8', ink: '#1A1917', 'ink-light': '#4A4843', accent: '#8C1D11', 'accent-hover': '#6B140B', slate: '#3A3F47', sepia: '#E8E1D5' }, fontFamily: { masthead: ['Cinzel', 'serif'], headline: ['Playfair Display', 'Georgia', 'serif'], body: ['Libre Baskerville', 'Georgia', 'serif'], sans: ['Inter', 'sans-serif'] } } } }
+</script>
+<style>
+body { background-color: #FAF7F0; color: #1A1917; background-image: radial-gradient(#1a1917 0.4px, transparent 0.4px), radial-gradient(#1a1917 0.4px, #FAF7F0 0.4px); background-size: 16px 16px; background-position: 0 0, 8px 8px; background-blend-mode: multiply }
+.drop-cap::first-letter { font-family: 'Playfair Display', serif; float: left; font-size: 4.2rem; line-height: 0.8; padding: 4px 10px 0 2px; font-weight: 900; color: #1A1917 }
+@media (min-width: 1024px) { .column-divider-right { border-right: 1px solid #D8D2C4 } }
+.editorial-plate { position: relative; overflow: hidden; background: #E8E1D5; box-shadow: inset 0 0 10px rgba(0,0,0,0.15); border: 1px solid #2d2b27 }
+.editorial-plate img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.12) contrast(1.03) }
+.editorial-plate:empty::after { content: "\f1ea"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #C4BDAD }
+.plate-credit { position: absolute; right: .5rem; bottom: .4rem; padding: .1rem .4rem; background: rgba(26,25,23,.65); color: #E8E1D5; font: 500 10px/1.4 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase }
+.source-link { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; color: #1A1917; text-decoration: underline; text-decoration-color: #C4BDAD; text-underline-offset: .15em }
+.source-link:hover { color: #8C1D11; text-decoration-color: currentColor }
+.source-favicon { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0 }
+.transition-layout { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) }
+::-webkit-scrollbar { width: 8px; height: 8px }
+::-webkit-scrollbar-track { background: #FAF7F0 }
+::-webkit-scrollbar-thumb { background: #C4BDAD; border-radius: 4px }
+::-webkit-scrollbar-thumb:hover { background: #8C1D11 }
+@media print { body { background: #fff !important; color: #000 !important } .no-print { display: none !important } .print-page { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important } a { text-decoration: none !important; color: #000 !important } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-body selection:bg-accent selection:text-white">
+<header class="no-print bg-ink text-paper border-b border-ink">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between text-xs font-sans gap-2">
+    <a href="../../index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-stone-800 hover:bg-accent text-gray-200 hover:text-white border border-stone-700 transition uppercase tracking-wider font-semibold"><i class="fa-solid fa-arrow-left text-[10px]"></i> Archive</a>
+    <div class="flex items-center space-x-3 text-xs">
+      <div class="bg-stone-800 p-0.5 rounded flex items-center border border-stone-700">
+        <button id="btn-broadsheet" onclick="setLayout('broadsheet')" class="px-2.5 py-1 rounded text-white font-medium bg-accent transition flex items-center gap-1.5"><i class="fa-solid fa-newspaper text-xs"></i> Classic Broadsheet</button>
+        <button id="btn-reader" onclick="setLayout('reader')" class="px-2.5 py-1 rounded text-gray-400 hover:text-white transition flex items-center gap-1.5"><i class="fa-solid fa-align-left text-xs"></i> Reader Mode</button>
+      </div>
+      <button onclick="window.print()" class="px-2 py-1 bg-stone-800 hover:bg-stone-700 text-gray-200 rounded transition border border-stone-700 flex items-center gap-1.5" title="Print Edition"><i class="fa-solid fa-print"></i> <span class="hidden sm:inline">Print</span></button>
+    </div>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto w-full px-3 sm:px-6 my-4 sm:my-8 flex-grow">
+<div class="print-page bg-paper-card border border-stone-300 shadow-xl p-4 sm:p-8 md:p-10 relative">
+  <div class="pb-5 border-b-4 border-double border-ink">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-1 py-2 border-b border-ink font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+      <div>Daily Edition</div>
+      <div>[[story_count]] Stories · [[source_count]] Sources</div>
+    </div>
+    <div class="text-center py-6 sm:py-8"><h1 class="font-masthead text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-ink uppercase leading-none">[[title]]</h1></div>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <span class="flex-1 border-t border-ink" aria-hidden="true"></span>
+      <span class="whitespace-nowrap font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-ink"><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>[[date]]</span>
+      <span class="flex-1 border-t border-ink" aria-hidden="true"></span>
+    </div>
+    <p class="max-w-3xl mx-auto mt-4 px-2 text-center font-headline italic text-base sm:text-xl leading-snug text-ink-light [text-wrap:balance]">&ldquo;[[subtitle]]&rdquo;</p>
+    <!-- NOTE -->
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-2 font-sans">
+      <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 mr-1">In this edition</span>
+      <!-- TOPIC_CHIPS -->
+    </div>
+  </div>
+  <div id="layout-broadsheet" class="transition-layout mt-6">
+    <!-- ROWS -->
+  </div>
+  <div id="layout-reader" class="hidden transition-layout mt-6 max-w-4xl mx-auto space-y-12"></div>
+  <footer class="mt-12 pt-6 border-t-4 border-ink font-sans text-xs text-stone-600">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div><span class="font-bold text-ink font-masthead tracking-wider uppercase text-sm">[[title]]</span><span class="mx-2">•</span><span>Published Daily · [[date]]</span></div>
+      <div class="text-center md:text-right">Compiled from: [[source_names]]</div>
+    </div>
+  </footer>
+</div>
+</main>
+<div id="article-modal" class="no-print fixed inset-0 bg-ink/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+  <div class="bg-paper-card border-2 border-ink rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 relative text-ink">
+    <button onclick="closeModal()" aria-label="Close" class="absolute top-4 right-4 text-stone-500 hover:text-accent text-2xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-stone-200 transition"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-category" class="text-xs font-sans font-bold uppercase tracking-widest text-accent mb-2"></div>
+    <h2 id="modal-headline" class="font-headline text-2xl sm:text-4xl font-bold leading-tight mb-3"></h2>
+    <p id="modal-deck" class="font-sans text-stone-700 font-semibold text-base sm:text-lg italic leading-snug mb-6 border-l-4 border-accent pl-4 py-1"></p>
+    <div id="modal-art-container" class="mb-6 rounded overflow-hidden shadow"></div>
+    <div id="modal-paragraphs" class="font-body text-base leading-relaxed space-y-4 text-stone-900 drop-cap"></div>
+    <div class="mt-8 pt-4 border-t-2 border-stone-300 flex flex-wrap items-center justify-between text-sm font-sans gap-3">
+      <div class="flex flex-wrap items-center gap-2"><span class="text-stone-500">Read the original:</span><div id="modal-sources"></div></div>
+      <button onclick="closeModal()" class="px-4 py-2 bg-ink text-white text-xs uppercase tracking-wider rounded font-semibold hover:bg-stone-800 transition">Close Article</button>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="stories-data">[[stories_json]]</script>
+<script>
+const storiesData = JSON.parse(document.getElementById('stories-data').textContent);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function sourceLinks(story) {
+  const wrap = el('span', 'inline-flex flex-wrap items-center gap-x-3 gap-y-1');
+  (story.sources || []).forEach(s => {
+    let host = ''; try { host = new URL(s.url).hostname; } catch (e) {}
+    const a = el('a', 'source-link'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', e => e.stopPropagation());
+    const img = el('img', 'source-favicon'); img.alt = ''; img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=32';
+    a.append(img, el('span', null, s.name)); wrap.append(a);
+  });
+  return wrap;
+}
+function plate(i) { const p = document.querySelector('#layout-broadsheet .editorial-plate[data-story="' + (i + 1) + '"]'); return p ? p.cloneNode(true) : el('div'); }
+const ON = 'px-2.5 py-1 rounded text-white font-medium bg-accent transition flex items-center gap-1.5';
+const OFF = 'px-2.5 py-1 rounded text-gray-400 hover:text-white transition flex items-center gap-1.5';
+function setLayout(mode) {
+  const reader = mode === 'reader';
+  document.getElementById('layout-broadsheet').classList.toggle('hidden', reader);
+  document.getElementById('layout-reader').classList.toggle('hidden', !reader);
+  document.getElementById('btn-reader').className = reader ? ON : OFF;
+  document.getElementById('btn-broadsheet').className = reader ? OFF : ON;
+  if (reader) renderReaderView();
+}
+function renderReaderView() {
+  const box = document.getElementById('layout-reader'); box.replaceChildren();
+  storiesData.forEach((s, i) => {
+    const card = el('article', 'article-card bg-paper-dark/30 p-6 sm:p-8 rounded-lg border border-stone-300 space-y-4 cursor-pointer hover:border-accent transition');
+    card.dataset.category = s.topic; card.onclick = () => openModal(i);
+    const meta = el('div', 'flex items-center justify-between text-xs font-sans font-bold uppercase tracking-widest text-accent');
+    meta.append(el('span', null, s.category), el('span', 'text-stone-500 font-normal', s.read_minutes + ' min read'));
+    const body = el('div', 'space-y-3 font-body text-sm sm:text-base text-stone-900 leading-relaxed');
+    s.paragraphs.forEach((p, j) => body.append(el('p', j === 0 ? 'drop-cap' : null, p)));
+    const foot = el('div', 'pt-4 border-t border-stone-300 flex flex-wrap items-center gap-2 text-xs font-sans text-stone-600');
+    foot.append(el('span', 'font-semibold text-ink', (s.sources || []).length > 1 ? 'Sources:' : 'Source:'), sourceLinks(s));
+    card.append(meta, el('h2', 'font-headline text-2xl sm:text-3xl font-bold leading-tight text-ink', s.headline), el('p', 'font-sans font-medium text-stone-700 italic border-l-2 border-accent pl-3 text-sm sm:text-base', s.deck), plate(i), body, foot);
+    box.append(card);
+  });
+}
+function openModal(i) {
+  const s = storiesData[i];
+  document.getElementById('modal-category').textContent = s.category;
+  document.getElementById('modal-headline').textContent = s.headline;
+  document.getElementById('modal-deck').textContent = s.deck;
+  document.getElementById('modal-art-container').replaceChildren(plate(i));
+  document.getElementById('modal-paragraphs').replaceChildren(...s.paragraphs.map(p => el('p', null, p)));
+  document.getElementById('modal-sources').replaceChildren(sourceLinks(s));
+  document.getElementById('article-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { document.getElementById('article-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+function closeModalOnBackdrop(e) { if (e.target.id === 'article-modal') closeModal(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

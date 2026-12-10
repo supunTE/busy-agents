@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[[short_date]] · [[short_title]]</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D0F12'/%3E%3Cg stroke='%23CCFF00' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M26 20V13M38 20V13M26 44v7M38 44v7M20 26H13M20 38H13M44 26h7M44 38h7'/%3E%3C/g%3E%3Crect x='20' y='20' width='24' height='24' rx='5' fill='%23CCFF00'/%3E%3Crect x='27' y='27' width='10' height='10' rx='2' fill='%230D0F12'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%231447E6'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+tailwind.config = { theme: { extend: { colors: { alabaster: '#F7F5F0', 'alabaster-card': '#FFFFFF', obsidian: '#0D0F12', 'obsidian-muted': '#181C22', cobalt: '#1447E6', 'acid-volt': '#CCFF00', vermilion: '#FF3B1D', slate: '#4F5768' }, fontFamily: { display: ['Syne', 'sans-serif'], serif: ['Newsreader', 'Georgia', 'serif'], mono: ['JetBrains Mono', 'monospace'] } } } }
+</script>
+<style>
+body { background-color: #F7F5F0; color: #0D0F12; font-family: 'Newsreader', Georgia, serif }
+.border-brutal { border: 1.5px solid #0D0F12 }
+.border-brutal-b { border-bottom: 1.5px solid #0D0F12 }
+.border-brutal-t { border-top: 1.5px solid #0D0F12 }
+.border-brutal-l { border-left: 1.5px solid #0D0F12 }
+@media (min-width: 1024px) { .lg-border-brutal-r { border-right: 1.5px solid #0D0F12 } .lg-border-b-0 { border-bottom: 0 } }
+@keyframes ticker { 0% { transform: translate3d(0, 0, 0) } 100% { transform: translate3d(-50%, 0, 0) } }
+.marquee-inner { display: flex; width: max-content; animation: ticker 45s linear infinite }
+.marquee-inner:hover { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .marquee-inner { animation: none } }
+.dispatch-tilt { transform: rotate(-1.2deg) scale(1.05); transform-origin: center }
+.dispatch-track { display: flex; width: max-content; align-items: center; gap: 2.25rem; padding: 0.85rem 2.25rem; animation: ticker 90s linear infinite; -webkit-user-select: none; user-select: none }
+.dispatch-track:hover { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .dispatch-track { animation: none; flex-wrap: wrap; width: auto; transform: none } .dispatch-tilt { transform: none } }
+.drop-cap::first-letter { font-family: 'Syne', sans-serif; float: left; font-size: 3.8rem; line-height: 0.8; padding: 4px 12px 0 0; font-weight: 800 }
+.editorial-plate { position: relative; overflow: hidden; background: #181C22 }
+.editorial-plate img { display: block; width: 100%; height: 100%; object-fit: cover }
+.editorial-plate:empty::after { content: "\f03e"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #4F5768 }
+.plate-credit { position: absolute; right: .5rem; bottom: .4rem; padding: .1rem .4rem; background: rgba(13,15,18,.75); color: #CCFF00; font: 600 10px/1.4 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase }
+.source-link { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em }
+.source-link:hover { text-decoration-thickness: 2px }
+.source-favicon { width: 14px; height: 14px; flex-shrink: 0; background: #fff; border-radius: 2px }
+::-webkit-scrollbar { width: 8px; height: 8px }
+::-webkit-scrollbar-track { background: #F7F5F0 }
+::-webkit-scrollbar-thumb { background: #0D0F12 }
+::-webkit-scrollbar-thumb:hover { background: #1447E6 }
+@media print { .no-print { display: none !important } body { background: #fff !important; color: #000 !important } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-serif selection:bg-acid-volt selection:text-obsidian">
+<div class="no-print bg-obsidian text-alabaster border-brutal-b flex items-stretch font-mono text-xs">
+  <a href="../../index.html" class="relative z-10 shrink-0 inline-flex items-center gap-1.5 bg-acid-volt text-obsidian px-4 py-2 font-bold uppercase hover:bg-white transition"><i class="fa-solid fa-arrow-left text-[10px]"></i> Archive</a>
+  <div class="flex-1 min-w-0 overflow-hidden py-2">
+    <div class="marquee-inner items-center gap-8 tracking-wide whitespace-nowrap uppercase pl-6">
+      <!-- TICKER -->
+    </div>
+  </div>
+</div>
+<div class="max-w-[1440px] mx-auto w-full px-2 sm:px-6 my-4 flex-grow">
+<div class="bg-alabaster-card border-brutal shadow-[8px_8px_0px_0px_rgba(13,15,18,1)] overflow-hidden">
+  <header class="border-brutal-b bg-alabaster">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-1 px-4 py-2 border-brutal-b text-xs font-mono font-bold uppercase tracking-wider">
+      <span class="flex items-center gap-3"><span>Daily Edition</span><button onclick="window.print()" title="Print edition" class="no-print inline-flex items-center gap-1.5 border border-obsidian px-2 py-0.5 hover:bg-obsidian hover:text-acid-volt transition"><i class="fa-solid fa-print"></i> Print</button></span>
+      <span class="flex items-center gap-2"><span class="inline-block w-2 h-2 rounded-full bg-vermilion animate-pulse"></span>[[story_count]] Dispatches · [[source_count]] Sources</span>
+    </div>
+    <div class="px-4 sm:px-8 py-8 sm:py-12 border-brutal-b text-center">
+      <h1 class="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter text-obsidian uppercase leading-none">[[title]]</h1>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 font-mono text-sm divide-y lg:divide-y-0 lg:divide-x divide-obsidian">
+      <div class="lg:col-span-3 p-4 font-bold flex items-center justify-center lg:justify-start gap-2 whitespace-nowrap"><i class="fa-regular fa-calendar text-cobalt text-lg"></i><span>[[date]]</span></div>
+      <div class="lg:col-span-9 p-4 bg-alabaster-card font-serif italic text-base sm:text-lg leading-relaxed text-center lg:text-left [text-wrap:balance]">&ldquo;[[subtitle]]&rdquo;</div>
+    </div>
+    <!-- NOTE -->
+    <nav class="no-print relative overflow-hidden bg-obsidian text-alabaster border-brutal-t font-mono text-[11px] font-bold uppercase select-none" aria-label="Stories in this edition">
+      <div class="dispatch-tilt">
+        <div class="dispatch-track"><!-- JUMP_LINKS --></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <!-- ROWS -->
+  </main>
+  <footer class="border-brutal-t bg-obsidian text-alabaster p-8 sm:p-12 font-mono text-xs">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+      <div class="md:col-span-8 space-y-3">
+        <h4 class="font-display text-2xl font-bold tracking-tight text-white uppercase">[[title]]</h4>
+        <p class="font-serif italic text-stone-400 text-sm leading-relaxed">Published daily. Enterprise computing, AI infrastructure, security and the business of technology.</p>
+      </div>
+      <div class="md:col-span-4 space-y-3 no-print">
+        <h5 class="text-acid-volt font-bold uppercase">Actions</h5>
+        <a href="../../index.html" class="block bg-stone-900 hover:bg-stone-800 text-white p-2 border border-stone-700 transition"><i class="fa-solid fa-box-archive mr-1"></i> ALL EDITIONS</a>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full text-left bg-stone-900 hover:bg-stone-800 text-white p-2 border border-stone-700 transition"><i class="fa-solid fa-arrow-up mr-1"></i> BACK TO TOP</button>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center text-stone-500 text-[11px] gap-2">
+      <div>[[date]]</div>
+      <div>Compiled from: [[source_names]]</div>
+    </div>
+  </footer>
+</div>
+</div>
+<div id="reader-drawer" class="no-print fixed inset-0 bg-obsidian/85 backdrop-blur-md z-50 hidden flex justify-end" onclick="if (event.target.id === 'reader-drawer') closeReaderDrawer()">
+  <div class="bg-alabaster-card border-brutal-l w-full max-w-3xl h-full flex flex-col overflow-hidden shadow-2xl text-obsidian">
+    <div class="bg-obsidian text-alabaster p-4 border-brutal-b flex items-center justify-between font-mono text-xs">
+      <div class="flex items-center gap-3"><span id="drawer-category" class="bg-acid-volt text-obsidian px-2.5 py-1 font-bold"></span><span id="drawer-read-time" class="text-stone-400"></span></div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-stone-900 border border-stone-700 rounded px-1"><button onclick="changeFontSize(-1)" class="px-2 py-1 text-stone-300 hover:text-white font-bold" title="Smaller text">A-</button><span class="text-stone-600">|</span><button onclick="changeFontSize(1)" class="px-2 py-1 text-stone-300 hover:text-white font-bold" title="Larger text">A+</button></div>
+        <button onclick="closeReaderDrawer()" aria-label="Close" class="text-stone-400 hover:text-acid-volt text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="p-6 sm:p-10 overflow-y-auto space-y-6 flex-grow font-serif">
+      <h2 id="drawer-headline" class="font-display text-3xl sm:text-5xl font-extrabold leading-tight"></h2>
+      <p id="drawer-deck" class="font-serif italic text-lg sm:text-xl text-stone-700 border-l-4 border-cobalt pl-4 py-1 leading-snug"></p>
+      <div id="drawer-plate" class="border-brutal"></div>
+      <div id="drawer-paragraphs" class="leading-relaxed space-y-4 drop-cap" style="font-size: 18px"></div>
+    </div>
+    <div class="p-4 bg-alabaster border-brutal-t font-mono text-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2"><span class="text-stone-500 uppercase">Original:</span><span id="drawer-sources"></span></div>
+      <button onclick="closeReaderDrawer()" class="bg-obsidian text-white hover:bg-stone-800 px-4 py-2 font-bold uppercase transition">Close Dispatch</button>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="stories-data">[[stories_json]]</script>
+<script>
+const stories = JSON.parse(document.getElementById('stories-data').textContent);
+let drawerFontSize = 18;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function sourceLinks(s) {
+  const wrap = el('span', 'inline-flex flex-wrap items-center gap-x-3 gap-y-1');
+  (s.sources || []).forEach(src => {
+    let host = ''; try { host = new URL(src.url).hostname; } catch (e) {}
+    const a = el('a', 'source-link text-cobalt'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener';
+    const img = el('img', 'source-favicon'); img.alt = ''; img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=32';
+    a.append(img, el('span', null, src.name)); wrap.append(a);
+  });
+  return wrap;
+}
+function openReaderDrawer(i) {
+  const s = stories[i];
+  document.getElementById('drawer-category').textContent = String(i + 1).padStart(2, '0') + ' // ' + s.category;
+  document.getElementById('drawer-read-time').textContent = s.read_minutes + ' MIN READ';
+  document.getElementById('drawer-headline').textContent = s.headline;
+  document.getElementById('drawer-deck').textContent = s.deck;
+  const box = document.getElementById('drawer-plate');
+  const p = document.querySelector('main .editorial-plate[data-story="' + (i + 1) + '"]');
+  if (p) { const c = p.cloneNode(true); c.className = 'editorial-plate aspect-[16/9] w-full'; box.replaceChildren(c); box.classList.remove('hidden'); } else { box.replaceChildren(); box.classList.add('hidden'); }
+  document.getElementById('drawer-paragraphs').replaceChildren(...s.paragraphs.map(t => el('p', null, t)));
+  document.getElementById('drawer-sources').replaceChildren(sourceLinks(s));
+  document.getElementById('reader-drawer').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeReaderDrawer() { document.getElementById('reader-drawer').classList.add('hidden'); document.body.style.overflow = ''; }
+function changeFontSize(d) { drawerFontSize = Math.min(26, Math.max(14, drawerFontSize + d * 2)); document.getElementById('drawer-paragraphs').style.fontSize = drawerFontSize + 'px'; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReaderDrawer(); });
+</script>
+</body>
+</html>
