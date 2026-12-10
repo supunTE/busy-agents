@@ -1,0 +1,29 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Data, state and logs (never publish)
+data/
+state/
+logs/
+*.log
+*.csv
+*.sqlite
+*.db
+backups/
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
