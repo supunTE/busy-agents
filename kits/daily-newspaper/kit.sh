@@ -1,0 +1,23 @@
+# Kit definition read by busy-agents.sh (sourced, not run on its own).
+# It names the kit, checks this computer, and runs the self-test.
+
+KIT_TITLE="Daily Newspaper"
+KIT_SUMMARY="Agents research the day's top stories and publish them as a newspaper page with an archive. Editions: technology and world news."
+
+# need VAR "Label" MIN_VERSION "Fix" command [command ...]
+kit_checks() {
+  need PYTHON "Python 3.9 or newer" 3.9 \
+    "Install Python 3.9 or newer from https://www.python.org/downloads/ (or your package manager), then open a new terminal." \
+    python3 python
+}
+
+# Runs inside the installed kit folder. $1 is an empty temp folder.
+# Passes when it exits 0 and its last line matches KIT_TEST_EXPECT.
+KIT_TEST_LABEL="Build a sample tech edition from examples/"
+KIT_TEST_EXPECT='edition\.html$'
+kit_test() {
+  "$PYTHON" scripts/build_edition.py --profile tech \
+    --edition-json examples/tech-edition.sample.json \
+    --images-json examples/images.sample.json \
+    --out "$1"
+}

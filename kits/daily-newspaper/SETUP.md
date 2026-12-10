@@ -2,6 +2,8 @@
 
 Written for a person or an agent to follow in order. Replace every `<PLACEHOLDER>` with your own value.
 
+**Quickest way:** let your agent install it for you with the prompt in the [README](../../README.md#install). It uses the `busy-agents` tool for the checks, copying and test, and follows this guide for the rest.
+
 ## 1. Prerequisites
 
 | Need | Why | Check |
@@ -20,14 +22,24 @@ One agent can play several roles. The roles used below are:
 
 ## 2. Install the kit
 
-Copy the `kits/daily-newspaper` folder to a place your agents can read, for example:
+**With the tool** (needs only `git` and a shell):
+
+```bash
+git clone --depth 1 https://github.com/supunTE/busy-agents.git ~/.busy-agents/src
+sh ~/.busy-agents/src/busy-agents.sh check daily-newspaper
+sh ~/.busy-agents/src/busy-agents.sh add daily-newspaper
+```
+
+`check` tests the prerequisites it can (Python) and prints a fix for anything missing. `add` copies the kit to `~/busy-agents/kits/daily-newspaper` (use `--dir <folder>` for another place) and fills that path into the prompt files for you.
+
+**By hand:** copy the `kits/daily-newspaper` folder to a place your agents can read:
 
 ```bash
 git clone https://github.com/supunTE/busy-agents.git
 cp -R busy-agents/kits/daily-newspaper "<KIT_DIR>"
 ```
 
-`<KIT_DIR>` is that folder, for example `~/busy-agents/kits/daily-newspaper`. Use the full path from now on.
+`<KIT_DIR>` is the kit's folder, for example `~/busy-agents/kits/daily-newspaper`. Use the full path from now on.
 
 ## 3. Settings
 
@@ -42,6 +54,10 @@ All settings are optional.
 If you set `NEWSPAPER_HOME`, set it where the builder agent runs, or add `--out "<NEWSPAPER_HOME>"` to the build command in step 6 of the prompts.
 
 ## 4. Test the build script on its own
+
+**With the tool:** `sh ~/.busy-agents/src/busy-agents.sh test daily-newspaper` should print `PASS`.
+
+**By hand:**
 
 ```bash
 cd "<KIT_DIR>"

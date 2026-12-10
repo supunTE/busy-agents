@@ -10,8 +10,11 @@
     "world": { "title": "The World Desk", "prompts": "workflow/editions/world.md", "openbot": "workflow/openbot/world.json", "folder": "world-desk" }
   },
   "requires": {
-    "python": ">=3.9",
-    "capabilities": ["schedule", "web-search", "run-shell", "internet-access"],
+    "capabilities": [
+      "Run a workflow on a daily schedule",
+      "An agent that can search the web",
+      "An agent that can run shell commands and Python with internet access"
+    ],
     "roles": {
       "researcher": "Agent with web search (step 1)",
       "summarizer": "Agent with web search (step 2)",
@@ -22,6 +25,5 @@
   "settings": {
     "NEWSPAPER_HOME": { "description": "Folder where editions and archives are saved", "default": "~/busy-agents/newspapers", "required": false },
     "NEWSPAPER_TIMEZONE": { "description": "IANA timezone used when an edition has no date", "default": "local time", "required": false }
-  },
-  "test": "python3 scripts/build_edition.py --profile tech --edition-json examples/tech-edition.sample.json --images-json examples/images.sample.json --out /tmp/newspaper-test"
+  }
 }
