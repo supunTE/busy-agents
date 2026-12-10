@@ -9,9 +9,18 @@ Each kit is a small workflow your agents run for you: the steps, the prompts, an
 | Kit | What it does |
 |---|---|
 | [Daily Newspaper](kits/daily-newspaper) | Researches the day's top stories and publishes them as a newspaper page with an archive. Two editions: technology and world news. |
-| [Daily Work Brief](kits/work-brief) | Reads your GitHub, Linear and Slack every weekday morning (read-only) and publishes a one-page brief: the one push for today, top to-dos and new updates. |
+| [Daily Work Brief](kits/work-brief) | Reads the work sources you pick (for example GitHub, Linear and Slack) every weekday morning, read-only, and publishes a one-page brief: the one push for today, top to-dos and new updates. |
 
 More kits are on the way.
+
+## Apps
+
+Kits read your services through the apps your platform already has. These small read-only connectors are only for what a platform cannot do on its own; your agent suggests one when it fits and installs only the ones you choose.
+
+| App | Use it when |
+|---|---|
+| [GitHub Reader](apps/github-reader) | Your platform's GitHub app cannot reach private or organisation repos (the organisation has not approved it). Reads as you through the GitHub CLI. |
+| [Slack Reader](apps/slack-reader) | Your platform's Slack app cannot read your private channels and direct messages, or there is none. You create your own small Slack app; your token never goes into a chat. |
 
 ## Install
 
@@ -28,8 +37,8 @@ The step-by-step guide your agent follows is [INSTALL.md](INSTALL.md). Prefer to
 ## How it works
 
 - **Your agent** reads the guide, asks what you want, and creates agents and schedules on your platform only after you say yes.
-- **A small shell script**, `busy-agents.sh`, does the exact parts: checks your computer, copies the kit to `~/busy-agents/kits/`, and runs a self-test. It needs only `git` and a terminal (macOS, Linux, or Windows with WSL or Git Bash).
-- **Your keys stay yours.** The guide tells agents never to ask for passwords or API keys in chat.
+- **A small shell script**, `busy-agents.sh`, does the exact parts: checks your computer, copies kits to `~/busy-agents/kits/` and apps to `~/busy-agents/apps/`, and runs a self-test. It needs only `git` and a terminal (macOS, Linux, or Windows with WSL or Git Bash).
+- **Your keys stay yours.** The guide tells agents never to ask for passwords or API keys in chat. You type them into your platform's settings page or an app's hidden prompt.
 
 ## License
 

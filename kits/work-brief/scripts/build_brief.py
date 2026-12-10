@@ -44,8 +44,17 @@ ALLOWED_IMAGE_HOSTS = {
     "collectionapi.metmuseum.org",
 }
 
+# Sources with an icon come first in this order; any other source id the brief
+# names (lower-case letters, digits and dashes) is shown after them by name.
 SRC_ORDER = ["github", "linear", "slack"]
-SRC_LABEL = {"github": "GitHub", "linear": "Linear", "slack": "Slack"}
+SRC_LABEL = {
+    "github": "GitHub", "linear": "Linear", "slack": "Slack",
+    "gitlab": "GitLab", "bitbucket": "Bitbucket", "jira": "Jira",
+    "asana": "Asana", "trello": "Trello", "notion": "Notion",
+    "clickup": "ClickUp", "teams": "Teams", "discord": "Discord",
+    "gmail": "Gmail", "outlook": "Outlook", "calendar": "Calendar",
+}
+SRC_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,23}$")
 
 ICONS = {
     "github": '<svg class="ico" viewBox="0 0 16 16" aria-label="GitHub"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
@@ -339,22 +348,24 @@ def cmd_state():
     rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
     for _day, key in rows[:200]:
         print(key)
-    print_projects()
+    print_user_file("SOURCES", "sources.md")
+    print_user_file("PROJECTS", "projects.md")
     return 0
 
 
-def print_projects(limit=20000):
-    """Print the user's projects.md (the brief's scope) after the SEEN keys."""
-    path = os.path.join(archive_root(), "projects.md")
+def print_user_file(label, name, limit=20000):
+    """Print one of the user's own files (sources.md: where to read,
+    projects.md: what is in scope) after the SEEN keys."""
+    path = os.path.join(archive_root(), name)
     try:
         with open(path, encoding="utf-8") as fh:
             text = fh.read(limit + 1)
     except OSError:
-        print("PROJECTS: none (no projects.md in %s)" % archive_root())
+        print("%s: none (no %s in %s)" % (label, name, archive_root()))
         return
     if len(text) > limit:
-        text = text[:limit] + "\n[cut: projects.md is longer than %d characters]" % limit
-    print("PROJECTS (from %s):" % path)
+        text = text[:limit] + "\n[cut: %s is longer than %d characters]" % (name, limit)
+    print("%s (from %s):" % (label, path))
     print(text.strip() or "(empty)")
 
 
@@ -436,14 +447,20 @@ def render_sources(sources_used):
     ordered = []
     seen = set()
     if isinstance(sources_used, list):
-        for src in SRC_ORDER:
-            if src in sources_used and src not in seen:
+        wanted = [str(s).strip().lower() for s in sources_used if isinstance(s, str)]
+        for src in SRC_ORDER + wanted:
+            if src in wanted and src not in seen and SRC_ID.match(src):
                 ordered.append(src)
                 seen.add(src)
     if not ordered:
         return "your work"
-    parts = ["%s<b>%s</b>" % (ICONS[src], SRC_LABEL[src]) for src in ordered]
+    parts = ["%s<b>%s</b>" % (source_icon(src), esc_text(source_label(src)))
+             for src in ordered[:8]]
     return join_en(parts)
+
+
+def source_label(src):
+    return SRC_LABEL.get(src) or src.replace("-", " ").title()
 
 
 def render_brief(brief, art, now):
@@ -778,7 +795,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Build the Daily Work Brief page and archive index.")
     parser.add_argument("--state", action="store_true",
-                        help="print the last run, recently seen keys and projects.md")
+                        help="print the last run, recently seen keys, sources.md and projects.md")
     parser.add_argument("--brief-json", help="path to the brief JSON")
     parser.add_argument("--art-json", help="path to the art JSON")
     parser.add_argument("--out", help="archive folder (default: WORK_BRIEF_HOME "

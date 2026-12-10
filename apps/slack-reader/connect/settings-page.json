@@ -1,0 +1,9 @@
+{
+  "_readme": "Way A: for platforms with a settings page for MCP servers. Enter these values on that page. Type the token into the page's header field yourself; never paste it into a chat or save it in this file.",
+  "name": "slack",
+  "transport": "http",
+  "url": "https://mcp.slack.com/mcp",
+  "headers": {
+    "Authorization": "Bearer <type your xoxp- token on the settings page>"
+  }
+}

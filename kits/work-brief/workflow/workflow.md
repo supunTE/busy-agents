@@ -6,8 +6,8 @@ Plain steps that work on any agent platform. The exact prompt for each step is i
 
 | # | Step | Runs on | Input | Output |
 |---|---|---|---|---|
-| 1 | **Load Brief State** | `<AGENT:runner>`, needs shell | nothing (the trigger) | `LAST_RUN`, the `SEEN` keys of recent updates, and your `projects.md` |
-| 2 | **Gather Work** | `<AGENT:gatherer>`, needs read access to GitHub, Linear and/or Slack | Step 1 | Markdown facts grouped by source, a COULD NOT CHECK list, and a `references` block |
+| 1 | **Load Brief State** | `<AGENT:runner>`, needs shell | nothing (the trigger) | `LAST_RUN`, the `SEEN` keys of recent updates, your `sources.md` and your `projects.md` |
+| 2 | **Gather Work** | `<AGENT:gatherer>`, needs read access to the sources you picked | Step 1 | Markdown facts grouped by source, a COULD NOT CHECK list, and a `references` block |
 | 3 | **Pick Painting** | `<AGENT:runner>`, needs Python with internet | nothing (the trigger), runs alongside steps 1 and 2 | JSON: one public-domain painting from Wikimedia Commons |
 | 4 | **Write Brief** | `<AGENT:writer>`, no tools | Step 2 | JSON: caption, push, to-dos, updates, sources used, seen keys, references |
 | 5 | **Build Brief** | `<AGENT:runner>`, needs shell | Steps 4 **and** 3 | Path to the saved `brief.html` |
@@ -15,16 +15,19 @@ Plain steps that work on any agent platform. The exact prompt for each step is i
 
 ## Why the steps are split this way
 
-- **State first.** Step 1 tells the gatherer when the last brief ran and which updates you already saw, so nothing shows up as "new" twice. It also hands over `projects.md`, so the gatherer needs no file access.
+- **State first.** Step 1 tells the gatherer when the last brief ran and which updates you already saw, so nothing shows up as "new" twice. It also hands over `sources.md` and `projects.md`, so the gatherer needs no file access.
 - **Gathering and writing are separate.** The gatherer only collects facts, with links, and never ranks them. The writer only chooses and words them, using nothing but those facts.
-- **Read-only, always.** No step posts, comments, changes a status or sends a message in GitHub, Linear or Slack. The page says so in its footer.
-- **Each app is optional.** If GitHub, Linear or Slack is not connected, the gatherer lists it under COULD NOT CHECK and the brief is built from the rest.
+- **Read-only, always.** No step posts, comments, changes a status or sends a message in any source. The page says so in its footer.
+- **You pick the sources.** `sources.md` names each source and the app that reads it; the prompts name no particular service. If a source's app is not connected, the gatherer lists it under COULD NOT CHECK and the brief is built from the rest.
 - **The painting runs in parallel.** It does not depend on your work, so it starts with the trigger. Only `upload.wikimedia.org` and Met Museum image links are accepted by the build script.
 - **The build script does all the HTML.** Agents never write HTML, so every brief looks the same and nothing in a message can run as code.
 
-## Your projects file
+## Your sources and projects files
 
-`projects.md` sits in the archive folder (`~/busy-agents/work-brief/projects.md` by default). It lists the repos, Linear teams and Slack places that count as "your work". Anything else is left out unless you are mentioned, assigned, asked to review or messaged directly. Start from [../projects.example.md](../projects.example.md).
+`sources.md` sits in the archive folder too. One line per source: the kind (code hosting, issue tracker, team chat or anything else), the service and the app the gatherer reads it with. Start from [../sources.example.md](../sources.example.md); SETUP.md section 3 helps you choose.
+
+
+`projects.md` sits in the archive folder (`~/busy-agents/work-brief/projects.md` by default). It lists the repos, teams or boards and chat places that count as "your work". Anything else is left out unless you are mentioned, assigned, asked to review or messaged directly. Start from [../projects.example.md](../projects.example.md).
 
 ## Data shapes
 
@@ -56,6 +59,7 @@ Full samples are in [../examples](../examples).
 
 ```text
 <WORK_BRIEF_HOME>/
+  sources.md                      where to read (you write this)
   projects.md                     your scope (you write this)
   seen.json                       keys of updates already shown (last 30 days)
   index.html                      archive of every brief, newest first

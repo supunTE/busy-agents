@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "github-reader": {
+      "command": "/bin/sh",
+      "args": ["<APP_DIR>/start.sh"]
+    }
+  }
+}

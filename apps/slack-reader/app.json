@@ -1,0 +1,31 @@
+{
+  "name": "slack-reader",
+  "title": "Slack Reader",
+  "description": "Read-only Slack for your agents through your own small Slack app: channels, private channels, direct messages and files you can see. The token is typed into a hidden prompt or your platform's settings, never a chat.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "service": "Slack",
+  "kind": "Team chat",
+  "access": "read-only",
+  "use_when": [
+    "The platform's Slack app cannot be installed in the workspace, or cannot read private channels and direct messages",
+    "The platform has no Slack app but can add MCP servers"
+  ],
+  "prefer_instead": "The platform's own Slack app, when it is connected and reads everything you need",
+  "can": "Search and read messages, threads, channels, direct and group messages, files, canvases and people through Slack's official MCP server, as the user",
+  "cannot": "Post, react, edit or create anything; search private channels (it reads them by listing conversations instead); read canvases on the free plan with the canvas tool",
+  "requires": {
+    "user_steps": [
+      "Create a Slack app from manifest.json (read user scopes only), switch on Agents > Model Context Protocol, install it, copy the User OAuth Token (xoxp-)",
+      "Save the token: on the platform's settings page (way A) or with: sh <APP_DIR>/token.sh setup, in their own terminal (way B)"
+    ],
+    "commands": ["node 18+ and npx (way B)", "curl"],
+    "capabilities": ["An agent platform that can add an MCP server with a header (way A) or run a local (stdio) MCP server (way B)"]
+  },
+  "secrets": "One Slack user token per person. Never in chat. Way A: typed by the user into the platform's settings page. Way B: typed into token.sh's hidden prompt and saved in the macOS Keychain, Linux Secret Service or a 600-mode file.",
+  "connect": {
+    "choose": "Way A when the platform has a settings page for MCP server headers; way B when it does not, or when the user wants the read-only guard",
+    "a_settings_page": { "transport": "http", "url": "https://mcp.slack.com/mcp", "header": "Authorization: Bearer <token typed by the user on the settings page>" },
+    "b_setup_script": { "transport": "stdio", "command": "/bin/sh", "args": ["<APP_DIR>/start.sh"], "first": "sh <APP_DIR>/token.sh setup (user, own terminal)" }
+  }
+}

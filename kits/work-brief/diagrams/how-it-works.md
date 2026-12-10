@@ -6,11 +6,11 @@
 flowchart TD
   T(["Weekday schedule"])
   subgraph runner["Runner agent"]
-    S["Step 1: Load Brief State<br/>last run, seen keys, projects.md"]
+    S["Step 1: Load Brief State<br/>last run, seen keys, sources.md, projects.md"]
     P["Step 3: Pick Painting<br/>one public-domain painting"]
     B["Step 5: Build Brief<br/>runs build_brief.py"]
   end
-  G["Step 2: Gather Work<br/>read-only: GitHub, Linear, Slack"]
+  G["Step 2: Gather Work<br/>read-only: the sources in sources.md"]
   W["Step 4: Write Brief<br/>push, to-dos, updates"]
   N(["Step 6: Notify with link to brief.html"])
   T --> S --> G --> W --> B
@@ -43,8 +43,8 @@ sequenceDiagram
   participant You
   Sch->>Run: start (state)
   Sch->>Run: start (painting)
-  Run->>Gat: last run, seen keys, projects
-  Gat->>Gat: read GitHub, Linear, Slack
+  Run->>Gat: last run, seen keys, sources, projects
+  Gat->>Gat: read each source (read-only)
   Gat->>Wri: facts + references
   Wri->>Run: brief JSON
   Run->>Run: run build script with brief + painting

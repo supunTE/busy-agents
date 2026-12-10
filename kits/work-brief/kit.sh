@@ -2,7 +2,7 @@
 # It names the kit, checks this computer, and runs the self-test.
 
 KIT_TITLE="Daily Work Brief"
-KIT_SUMMARY="Every weekday morning agents read your GitHub, Linear and Slack (read-only) and publish a one-page brief: the one push for today, top to-dos and new updates, with an archive."
+KIT_SUMMARY="Every weekday morning agents read the work sources you pick (code hosting, issue tracker, team chat; read-only) and publish a one-page brief: the one push for today, top to-dos and new updates, with an archive."
 
 # need VAR "Label" MIN_VERSION "Fix" command [command ...]
 kit_checks() {

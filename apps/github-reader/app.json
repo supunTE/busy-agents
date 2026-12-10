@@ -1,0 +1,32 @@
+{
+  "name": "github-reader",
+  "title": "GitHub Reader",
+  "description": "Read-only GitHub for your agents through your own GitHub CLI login. Reaches private and organisation repos without the organisation approving a third-party app.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "service": "GitHub",
+  "kind": "Code hosting",
+  "access": "read-only",
+  "use_when": [
+    "The platform's GitHub app cannot see private or organisation repos because the organisation has not approved it",
+    "The platform has no GitHub app but can run local (stdio) MCP servers"
+  ],
+  "prefer_instead": "The platform's own GitHub app, when it is connected and sees every repo you need",
+  "can": "22 read tools: search repos, code, commits, issues and pull requests; read pull requests (diff, files, reviews, comments, check runs), issues, commits, branches, tags, releases and files",
+  "cannot": "Write anything (--read-only is always on); read Actions, Projects, Discussions or notifications unless added with GITHUB_READER_TOOLSETS; run on a cloud-only agent",
+  "requires": {
+    "commands": ["gh 2.0+", "github-mcp-server"],
+    "login": "gh auth login --scopes repo,read:org (in the user's own terminal)",
+    "capabilities": ["An agent platform that can run a local (stdio) MCP server"]
+  },
+  "secrets": "None stored. start.sh reads the token from gh at every start and passes it only to the server process.",
+  "connect": {
+    "transport": "stdio",
+    "command": "/bin/sh",
+    "args": ["<APP_DIR>/start.sh"]
+  },
+  "settings": {
+    "GITHUB_READER_TOOLSETS": { "description": "Tool groups to load (all stay read-only)", "default": "repos,pull_requests,issues", "required": false },
+    "GITHUB_READER_HOST": { "description": "GitHub Enterprise host name", "default": "github.com", "required": false }
+  }
+}
