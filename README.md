@@ -34,10 +34,20 @@ Your agent will ask which kits you want, then set them up one at a time and show
 
 The step-by-step guide your agent follows is [INSTALL.md](INSTALL.md). Prefer to do it yourself? Every kit has a `SETUP.md` you can follow by hand.
 
+## Update
+
+Paste this into your agent now and then:
+
+```text
+Check my busy-agents kits for updates. Read https://github.com/supunTE/busy-agents/blob/main/UPDATE.md and follow it step by step. Tell me what is new in short points, then ask me whether to update all, some or none before changing anything.
+```
+
+Every kit and app has its own version and a `CHANGELOG.md` that says what changed and in which commit. Your old copy is backed up first, and your own edits are kept or shown to you. The guide your agent follows is [UPDATE.md](UPDATE.md).
+
 ## How it works
 
 - **Your agent** reads the guide, asks what you want, and creates agents and schedules on your platform only after you say yes.
-- **A small shell script**, `busy-agents.sh`, does the exact parts: checks your computer, copies kits to `~/busy-agents/kits/` and apps to `~/busy-agents/apps/`, and runs a self-test. It needs only `git` and a terminal (macOS, Linux, or Windows with WSL or Git Bash).
+- **A small shell script**, `busy-agents.sh`, does the exact parts: checks your computer, copies kits to `~/busy-agents/kits/` and apps to `~/busy-agents/apps/`, runs a self-test, and finds and installs updates. It needs only `git` and a terminal (macOS, Linux, or Windows with WSL or Git Bash).
 - **Your keys stay yours.** The guide tells agents never to ask for passwords or API keys in chat. You type them into your platform's settings page or an app's hidden prompt.
 
 ## License

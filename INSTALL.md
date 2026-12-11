@@ -42,11 +42,13 @@ The repo has **kits** (workflows your agents run) and **apps** (small read-only 
 
 | Command | What it does |
 |---|---|
-| `list` | Kits and apps available, with one-line descriptions |
+| `list` | Kits and apps available, with versions and one-line descriptions |
 | `show <name>` | Prints `kit.json` or `app.json`: capabilities, roles, sources, settings, when to use an app |
 | `check <name>` | Checks this computer for the prerequisites; each `FAIL` comes with a `fix` |
 | `add <name> [--dir D]` | Copies it to `~/busy-agents/kits/<name>` or `~/busy-agents/apps/<name>` (or D) and fills its folder path into its guides and prompts |
 | `test <name> [--dir D]` | Runs the self-test on the installed copy |
+| `updates` | Lists what is new for everything installed; changes nothing |
+| `update <name> [--dir D]` | Backs up an installed copy and brings it to the newest version. Follow [UPDATE.md](UPDATE.md) for this |
 | `doctor` | Re-checks everything installed |
 
 ## Steps
@@ -57,7 +59,7 @@ The repo has **kits** (workflows your agents run) and **apps** (small read-only 
 
    1. **Needs.** Run `show <kit>`. Confirm you (or agents on this platform) have every item in `requires.capabilities`. If one is missing, tell the user and ask whether to continue with the manual parts or skip the kit.
    2. **Prerequisites.** Run `check <kit>`. For each `FAIL` line, show its `fix`, and offer to do it (ask first). Run `check` again until everything passes.
-   3. **Copy.** Run `add <kit>`. Use `--dir` only if the user asked for another folder. The `Installed … at <folder>` line gives the kit folder from now on.
+   3. **Copy.** Run `add <kit>`. Use `--dir` only if the user asked for another folder. The `Installed … at <folder>` line gives the kit folder from now on. If it says the kit is already installed in another version, follow [UPDATE.md](UPDATE.md) for that kit instead.
    4. **Sources.** Only if `show` has a `sources` entry (the kit reads the user's own services):
       1. Look at the apps and connections already set up on this platform for the agents that will run the kit.
       2. For each kind in `sources.kinds`, suggest what fits: first a connected app, then the listed options. Each option says when to use it. Any other service of the same kind is fine too; the kit's prompts do not depend on one.
@@ -69,6 +71,7 @@ The repo has **kits** (workflows your agents run) and **apps** (small read-only 
    6. **Workflow.** Read `SETUP.md` section 5 in the installed folder, and the prompt files it names. Tell the user what you will create: agents by role, models, schedule. Ask for a yes, then create them with this platform's own tools.
       - If the kit has editions, ask which editions they want.
       - If this platform cannot create workflows or schedules, give the user the steps from SETUP.md section 5 with the real paths filled in.
+      - Then write `MY-SETUP.md` in the kit folder, so a later update finds everything: platform, workflow name, agent per role, models, schedule, editions, and any prompt you changed for the user. No secrets. Updates never touch this file.
    7. **Self-test.** Run `test <kit>`. It must print `PASS`. If not, show the output and use SETUP.md "Troubleshooting".
    8. **Live run.** Ask the user whether to run the new workflow once now. If yes, run it and check the result against SETUP.md section 6.
    9. **Tick the kit** in the checklist and move to the next one.
