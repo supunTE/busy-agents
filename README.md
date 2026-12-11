@@ -1,3 +1,5 @@
+![Five fluffy little robots at a wooden desk, busy printing a newspaper, ticking off a to-do list, sorting letters, keeping a calendar and stacking receipts, under the title Busy Agents](docs/images/cover.jpg)
+
 # busy-agents
 
 Ready-to-use kits that keep your AI agents busy with everyday life admin, so you don't have to be.
