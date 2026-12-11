@@ -2,9 +2,11 @@
 
 # busy-agents
 
-Ready-to-use kits that keep your AI agents busy with everyday life admin, so you don't have to be.
+Ready-to-use workflows for AI agents like OpenBot, Grok Bot, Claude Code, Codex, OpenClaw and Hermes Agent. They keep your agents busy with everyday life admin, so you don't have to be.
 
-Each kit is a small workflow your agents run for you: the steps, the prompts, any scripts they need, and a setup guide. Kits are written for any agent platform, not one in particular.
+Each kit is a small workflow your agents run for you: the steps, the prompts, any scripts they need, and a setup guide.
+
+**Works with:** tested on [OpenBot](https://github.com/nightly-labs/openbot). Written for any AI agent that can run commands, search the web and work on a schedule, such as Grok Bot, Claude Code, Codex, OpenClaw or Hermes Agent. Those are not tested yet, so if you try one, [tell us how it went](https://github.com/supunTE/busy-agents/issues).
 
 ## Kits
 
