@@ -24,6 +24,9 @@ VERSION_LINE = re.compile(r'^(\s*"version"\s*:\s*")([^"]*)(")', re.M)
 HEADING = re.compile(r"^## (\S+) \((\d{4}-\d{2}-\d{2})\)$")
 LINK = re.compile(r"\[([0-9a-f]{7,40})\]\(([^)]*)\)")
 AFTER = "- **After updating:**"
+EXAMPLE = "abc1234"  # the made-up commit number guides may use
+# A commit number in running text: 7 to 40 of 0-9a-f with a digit and a letter, not a colour.
+COMMIT = re.compile(r"(?<![\w#])(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,40}(?!\w)")
 
 
 def git(*args, ok=False):
@@ -274,6 +277,11 @@ def check_repo(all_items):
     for it in all_items:
         if "](%s)" % it.dir not in readme:
             bad.append("README.md has no row for " + it.dir)
+    logs = {it.log for it in all_items}  # check_item reads these
+    for doc in git("ls-files", "-z", "--", "*.md").split("\0"):
+        for h in sorted(set(COMMIT.findall(read(doc) or ""))) if doc and doc not in logs else []:
+            if h != EXAMPLE and git("merge-base", "--is-ancestor", h, "HEAD", ok=True) is None:
+                bad.append("%s names commit %s, which is not in this branch (squashed or rewritten?)" % (doc, h))
     return bad
 
 

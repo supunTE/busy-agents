@@ -19,7 +19,7 @@ The installer, `busy-agents.sh`, has its own number in `BA_VERSION`.
 3. **One step at a time.** Raise one number by 1 and set the ones after it to 0. Never skip, reuse or lower a number.
 4. **Two commits:** first the change, then the version. A commit cannot contain its own number, and the changelog has to name it.
 5. **A version that was pushed never changes.** Found a mistake? Make the next version.
-6. **Do not rewrite commits that a changelog names**; their numbers would change.
+6. **Do not rewrite commits that a changelog names**; their numbers would change. After squashing other commits, run the check again.
 
 ## Which number to raise
 
@@ -62,6 +62,7 @@ Changed `busy-agents.sh`? Raise `BA_VERSION` in the same commit: patch for a fix
 - A change that is in no version, or a version without a changelog entry.
 - A step that is too small, skipped or lowered.
 - A missing commit number, or one from another kit, app or branch.
+- A commit number in any other guide that no longer exists, for example after squashing. Use `abc1234` in examples.
 - A missing **After updating** point, a leftover `TODO`, or a wrong date.
 - `busy-agents.sh` changed without a new `BA_VERSION`.
 - A kit or app without a row in `README.md`.
